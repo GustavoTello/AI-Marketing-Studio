@@ -1,0 +1,137 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <title>AI Marketing Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">&#10022;</span>
+        <span>AI Marketing <b>Studio</b></span>
+      </a>
+      <span class="privacy"><i></i> Sesi&oacute;n privada &middot; Sin historial</span>
+    </header>
+
+    <section class="workspace">
+
+      <aside class="intro">
+        <span class="eyebrow">CREATIVIDAD PUBLICITARIA CON IA</span>
+        <h1>Convierte tu idea<br>en <span>un anuncio</span>.</h1>
+        <p>Cu&eacute;ntanos qu&eacute; quieres promocionar. Te ayudaremos a crear im&aacute;genes y textos listos para tus redes.</p>
+
+        <div class="steps">
+          <div><span>01</span><p>Describe tu producto</p></div>
+          <div><span>02</span><p>Define el estilo</p></div>
+          <div><span>03</span><p>Genera y descarga</p></div>
+        </div>
+
+        <div class="privacy-note">
+          <span>&#128274;</span>
+          <div>
+            <b>Privacidad por dise&ntilde;o</b>
+            <small>Esta versi&oacute;n no crea cuentas ni guarda conversaciones en una base de datos.</small>
+          </div>
+        </div>
+      </aside>
+
+      <section class="studio">
+
+        <div class="studio-heading">
+          <div>
+            <span class="eyebrow">TU ASISTENTE</span>
+            <h2>Crear anuncio</h2>
+          </div>
+          <button id="resetBtn" class="ghost" type="button">Reiniciar</button>
+        </div>
+
+        <div class="mode-switch">
+          <button id="singleModeBtn" class="mode-btn active" type="button">
+            Anuncio individual
+          </button>
+          <button id="campaignModeBtn" class="mode-btn" type="button">
+            Campa&ntilde;a x3
+          </button>
+        </div>
+
+        <div id="modeDescription" class="mode-description">
+          Genera un anuncio con su propia imagen.
+        </div>
+
+        <div id="chat" class="chat" aria-live="polite">
+          <div class="message assistant">
+            <div class="avatar">&#10022;</div>
+            <div class="bubble">
+              <b>&iexcl;Hola! Soy tu asistente publicitario.</b>
+              <p>&iquest;Qu&eacute; producto o servicio quieres promocionar? Cu&eacute;ntame un poco y empezaremos a dise&ntilde;ar tu anuncio.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="uploadPreview" class="upload-preview" hidden></div>
+
+        <form id="chatForm" class="composer">
+          <label class="attach" for="photoInput" title="Adjuntar foto">&#43;</label>
+          <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+          <textarea id="messageInput" rows="1" maxlength="4000"
+            placeholder="Describe tu producto o idea..." required></textarea>
+
+          <button id="sendBtn" class="send" type="submit" aria-label="Enviar">
+            &#8593;
+          </button>
+        </form>
+
+        <div class="composer-hint">
+          Puedes adjuntar una foto JPG, PNG o WEBP &middot; M&aacute;ximo 8 MB
+        </div>
+
+      </section>
+
+      <aside class="preview-panel">
+
+        <div class="preview-title">
+          <span class="eyebrow">VISTA PREVIA</span>
+          <span class="pending">En espera</span>
+        </div>
+
+        <div id="artwork" class="artwork">
+          <div class="placeholder-icon">&#9633;</div>
+          <b>Tu anuncio aparecer&aacute; aqu&iacute;</b>
+          <p>Primero conversemos sobre lo que quieres promocionar.</p>
+        </div>
+
+        <div id="copyPanel" class="copy-panel" hidden>
+          <div class="copy-heading">
+            <b>Texto para publicar</b>
+            <button id="copyBtn" class="ghost" type="button">Copiar</button>
+          </div>
+          <div id="adCopy"></div>
+        </div>
+
+        <a id="downloadBtn" class="download disabled" aria-disabled="true">
+          &#8595; Descargar imagen
+        </a>
+
+        <div id="campaignResults" class="campaign-results" hidden></div>
+
+      </aside>
+
+    </section>
+
+    <footer>
+      AI Marketing Studio <span>&middot;</span>
+      Los resultados de esta sesi&oacute;n son temporales.
+    </footer>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <title>AI Marketing Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">✦</span><span>AI Marketing <b>Studio</b></span></a>
+      <span class="privacy"><i></i> Sesión privada · Sin historial</span>
+    </header>
+    <section class="workspace">
+      <aside class="intro">
+        <span class="eyebrow">CREATIVIDAD PUBLICITARIA CON IA</span>
+        <h1>Convierte tu idea<br>en <span>un anuncio</span>.</h1>
+        <p>Cuéntanos qué quieres promocionar. Te ayudaremos a crear una imagen y un texto listos para tus redes.</p>
+        <div class="steps"><div><span>01</span><p>Describe tu producto</p></div><div><span>02</span><p>Define el estilo</p></div><div><span>03</span><p>Genera y descarga</p></div></div>
+        <div class="privacy-note"><span>⌁</span><div><b>Privacidad por diseño</b><small>Esta versión no crea cuentas ni guarda conversaciones en una base de datos.</small></div></div>
+      </aside>
+      <section class="studio">
+        <div class="studio-heading"><div><span class="eyebrow">TU ASISTENTE</span><h2>Crear anuncio</h2></div><button id="resetBtn" class="ghost" type="button">↻ Reiniciar</button></div>
+        <div id="chat" class="chat" aria-live="polite">
+          <div class="message assistant"><div class="avatar">✦</div><div class="bubble"><b>¡Hola! Soy tu asistente publicitario.</b><p>¿Qué producto o servicio quieres promocionar? Cuéntame un poco y empezaremos a diseñar tu anuncio.</p></div></div>
+        </div>
+        <div id="uploadPreview" class="upload-preview" hidden></div>
+        <form id="chatForm" class="composer">
+          <label class="attach" for="photoInput" title="Adjuntar foto">＋</label>
+          <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Describe tu producto o idea..." required></textarea>
+          <button id="sendBtn" class="send" type="submit" aria-label="Enviar">↑</button>
+        </form>
+        <div class="composer-hint">Puedes adjuntar una foto JPG, PNG o WEBP · Máximo 8 MB</div>
+      </section>
+      <aside class="preview-panel">
+        <div class="preview-title"><span class="eyebrow">VISTA PREVIA</span><span class="pending">En espera</span></div>
+        <div id="artwork" class="artwork"><div class="placeholder-icon">▧</div><b>Tu anuncio aparecerá aquí</b><p>Primero conversemos sobre lo que quieres promocionar.</p></div>
+        <div id="copyPanel" class="copy-panel" hidden><div class="copy-heading"><b>Texto para publicar</b><button id="copyBtn" class="ghost" type="button">Copiar</button></div><div id="adCopy"></div></div>
+        <a id="downloadBtn" class="download disabled" aria-disabled="true">↓ Descargar PNG</a>
+      </aside>
+    </section>
+    <footer>AI Marketing Studio <span>·</span> Los resultados de esta sesión son temporales.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
